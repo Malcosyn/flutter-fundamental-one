@@ -43,7 +43,10 @@ class RestaurantDetailProvider extends ChangeNotifier {
       _state = SuccessState(restaurantDetailResponse);
       _restaurantDetailResponse = restaurantDetailResponse;
     } catch (e) {
-      _state = const ErrorState('Terjadi Kesalahan');
+      final message = e.toString().replaceFirst('Exception: ', '').trim();
+      _state = ErrorState(
+        message.isEmpty ? 'Terjadi Kesalahan' : message,
+      );
     } finally {
       notifyListeners();
     }

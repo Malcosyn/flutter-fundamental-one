@@ -75,7 +75,7 @@ void main() {
 
         expect(provider.state, isA<ErrorState<RestaurantModel>>());
         final errorState = provider.state as ErrorState<RestaurantModel>;
-        expect(errorState.message, 'Terjadi Kesalahan');
+        expect(errorState.message, 'API error');
       },
     );
   });
