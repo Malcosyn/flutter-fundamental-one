@@ -34,17 +34,17 @@ class RestaurantDetailProvider extends ChangeNotifier {
   }
 
   Future<void> fetchRestaurantDetail(String id) async {
-    try {
-      _state = const LoadingState();
-      notifyListeners();
+    _state = const LoadingState();
+    notifyListeners();
 
+    try {
       final restaurantDetailResponse = await apiService.getRestaurantDetail(id);
 
       _state = SuccessState(restaurantDetailResponse);
       _restaurantDetailResponse = restaurantDetailResponse;
-      notifyListeners();
     } catch (e) {
       _state = const ErrorState('Terjadi Kesalahan');
+    } finally {
       notifyListeners();
     }
   }

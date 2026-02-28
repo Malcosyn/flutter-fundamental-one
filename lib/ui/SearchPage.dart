@@ -12,21 +12,21 @@ class SearchPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Search Page')),
+      appBar: AppBar(title: const Text('Search Page')),
       body: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(32),
         child: Column(
           children: [
             TextField(
               decoration: InputDecoration(
                 hintText: 'Search',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30.0),
                 ),
               ),
               onSubmitted: (query) {
-                if(query != '') {
+                if (query.trim().isNotEmpty) {
                   Provider.of<RestaurantSearchProvider>(context, listen: false)
                       .fetchRestaurantSearch(query);
                 }
@@ -35,10 +35,10 @@ class SearchPage extends StatelessWidget {
 
             Expanded(
               child: Consumer<RestaurantSearchProvider>(
-                builder: (_, provider, __) {
+                builder: (_, provider, child) {
                   final state = provider.state;
                   if (state is LoadingState<RestaurantSearchModel>) {
-                    return Loading();
+                    return const Loading();
                   }
                   if (state is ErrorState<RestaurantSearchModel>) {
                     return Text(state.message);
@@ -58,7 +58,7 @@ class SearchPage extends StatelessWidget {
                   return const SizedBox.shrink();
                 },
               ),
-            )
+            ),
           ],
         ),
       ),

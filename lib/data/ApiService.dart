@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:resto_app/const/Constant.dart';
 import 'package:resto_app/data/model/AddReviewModel.dart';
 import 'package:resto_app/data/model/RestaurantDetailModel.dart';
 import 'package:resto_app/data/model/RestaurantModel.dart';
@@ -12,10 +13,8 @@ class ApiService {
 
   ApiService(this._client);
 
-  static const String baseUrl = 'https://restaurant-api.dicoding.dev';
-
   Future<RestaurantModel> getAllRestaurant() async {
-    final response = await _client.get(Uri.parse('$baseUrl/list'));
+    final response = await _client.get(Uri.parse('${Constant.baseUrl}/list'));
     if (response.statusCode == 200) {
       return RestaurantModel.fromJson(json.decode(response.body));
     } else {
@@ -24,7 +23,7 @@ class ApiService {
   }
 
   Future<RestaurantDetailModel> getRestaurantDetail(String id) async {
-    final response = await _client.get(Uri.parse('$baseUrl/detail/$id'));
+    final response = await _client.get(Uri.parse('${Constant.baseUrl}/detail/$id'));
     if (response.statusCode == 200) {
       return RestaurantDetailModel.fromJson(json.decode(response.body));
     } else {
@@ -33,7 +32,7 @@ class ApiService {
   }
 
   Future<RestaurantSearchModel> getRestaurantSearch(String query) async {
-    final response = await _client.get(Uri.parse('$baseUrl/search?q=$query'));
+    final response = await _client.get(Uri.parse('${Constant.baseUrl}/search?q=$query'));
     if (response.statusCode == 200) {
       return RestaurantSearchModel.fromJson(json.decode(response.body));
     } else {
@@ -43,7 +42,7 @@ class ApiService {
 
   Future<AddReviewModel> addReview(String id, String name, String review) async {
     final response = await _client.post(
-      Uri.parse('$baseUrl/review'),
+      Uri.parse('${Constant.baseUrl}/review'),
       body: jsonEncode(<String, String>{
         'id': id,
         'name': name,

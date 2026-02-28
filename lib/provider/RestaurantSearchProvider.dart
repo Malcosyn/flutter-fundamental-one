@@ -26,27 +26,25 @@ class RestaurantSearchProvider extends ChangeNotifier {
   }
 
   Future<dynamic> fetchRestaurantSearch(String query) async {
-    try {
-      _state = const LoadingState();
-      notifyListeners();
+    _state = const LoadingState();
+    notifyListeners();
 
+    try {
       final restaurantSearchResponse = await apiService.getRestaurantSearch(query);
 
       if (restaurantSearchResponse.founded == 0 ||
           restaurantSearchResponse.restaurants.isEmpty) {
         _state = const EmptyState('Data Kosong');
-        notifyListeners();
 
       } else {
         _state = SuccessState(restaurantSearchResponse);
         _restaurantSearchResponse = restaurantSearchResponse;
-        notifyListeners();
 
       }
     }catch(e){
       _state = const ErrorState('Terjadi Kesalahan');
+    } finally {
       notifyListeners();
-
     }
   }
 }

@@ -33,25 +33,23 @@ class RestaurantAllListProvider extends ChangeNotifier{
   }
 
   Future<dynamic> _fetchAllRestaurant() async {
-    try {
-      _state = const LoadingState();
-      notifyListeners();
+    _state = const LoadingState();
+    notifyListeners();
 
+    try {
       final restaurantAllResponse = await apiService.getAllRestaurant();
 
       if (restaurantAllResponse.count == 0 || restaurantAllResponse.restaurants.isEmpty) {
         _state = const EmptyState('Data Kosong');
-        notifyListeners();
 
       } else {
         _state = SuccessState(restaurantAllResponse);
-        notifyListeners();
 
       }
     } catch (e) {
       _state = const ErrorState('Terjadi Kesalahan');
+    } finally {
       notifyListeners();
-
     }
   }
 }

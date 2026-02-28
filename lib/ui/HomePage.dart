@@ -25,14 +25,19 @@ class HomePage extends StatelessWidget {
             },
             icon: Icon(Icons.search),
           ),
+          IconButton(
+            onPressed: () {
+              Navigator.pushNamed(context, NavigationRoute.FavoriteRoute.name);
+            },
+            icon: const Icon(Icons.favorite),
+          ),
 
           IconButton(
-              onPressed: () {
-                Navigator.pushNamed(
-                  context,
-                  NavigationRoute.SettingRoute.name,
-                );
-              }, icon: Icon(Icons.settings)),
+            onPressed: () {
+              Navigator.pushNamed(context, NavigationRoute.SettingRoute.name);
+            },
+            icon: Icon(Icons.settings),
+          ),
         ],
       ),
 

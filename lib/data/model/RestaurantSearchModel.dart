@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final restaurantSearchModel = restaurantSearchModelFromJson(jsonString);
-
 import 'dart:convert';
 
 RestaurantSearchModel restaurantSearchModelFromJson(String str) => RestaurantSearchModel.fromJson(json.decode(str));
